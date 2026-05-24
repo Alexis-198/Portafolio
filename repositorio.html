@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="Portafolio de René Alexis Diaz Canizalez, estudiante de Desarrollo de Software. Apasionado por la tecnología y la programación.">
+<title>Alexis Díaz | Portafolio de Desarrollo de Software</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #0a0a0f;
+        color: #e8edf2;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #1a1a24;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #60a5fa;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    h1, h2, h3 {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        position: relative;
+        display: inline-block;
+        color: #e8edf2;
+    }
+    h2:after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: #3b82f6;
+        border-radius: 3px;
+        transition: width 0.3s ease;
+    }
+    h2:hover:after {
+        width: 100%;
+    }
+
+    .section {
+        padding: 5rem 0;
+        border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+        position: relative;
+    }
+    .section:last-child {
+        border-bottom: none;
+    }
+
+    nav {
+        background: rgba(10, 10, 15, 0.95);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(59, 130, 246, 0.25);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .logo {
+        font-size: 1.6rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #3b82f6, #60a5fa, #3b82f6);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradientShift 5s ease infinite;
+    }
+    @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+    }
+    .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: #b8ccd0;
+        transition: all 0.3s;
+        position: relative;
+        padding-bottom: 5px;
+    }
+    .nav-links a:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: #3b82f6;
+        transition: all 0.3s;
+        transform: translateX(-50%);
+    }
+    .nav-links a:hover {
+        color: #60a5fa;
+    }
+    .nav-links a:hover:after {
+        width: 100%;
+    }
+
+    .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 2rem 0 1rem 0;
+    }
+    .hero-content {
+        flex: 1;
+        min-width: 250px;
+        animation: fadeInUp 0.8s ease;
+    }
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .hero-badge {
+        background: rgba(59, 130, 246, 0.15);
+        color: #60a5fa;
+        display: inline-block;
+        padding: 0.4rem 1.2rem;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        transition: all 0.3s;
+    }
+    .hero-badge:hover {
+        transform: scale(1.02);
+        background: rgba(59, 130, 246, 0.25);
+    }
+    .hero-content h1 {
+        font-size: 3rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+        color: #e8edf2;
+    }
+    .hero-highlight {
+        color: #60a5fa;
+        position: relative;
+        display: inline-block;
+    }
+    .hero-desc {
+        font-size: 1.1rem;
+        color: #b8ccd0;
+        max-width: 550px;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+    .btn-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    .btn {
+        display: inline-block;
+        padding: 0.8rem 1.8rem;
+        border-radius: 40px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .btn-primary {
+        background: #3b82f6;
+        color: white;
+        box-shadow: 0 2px 12px rgba(59, 130, 246, 0.3);
+    }
+    .btn-primary:hover {
+        background: #60a5fa;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 18px rgba(59, 130, 246, 0.4);
+    }
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #4a6a7a;
+        color: #b8ccd0;
+    }
+    .btn-outline:hover {
+        border-color: #60a5fa;
+        color: #60a5fa;
+        transform: translateY(-2px);
+        background: rgba(59, 130, 246, 0.1);
+    }
+    .hero-avatar {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        animation: fadeInRight 0.8s ease;
+    }
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    .avatar-circle {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(59, 130, 246, 0.2);
+        overflow: hidden;
+        transition: all 0.3s;
+        animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+    }
+    .avatar-circle:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+    .avatar-initials {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: linear-gradient(135deg, #3b82f6, #1e40af);
+        border-radius: 50%;
+        font-size: 0;
+        font-weight: 800;
+        color: white;
+        text-transform: uppercase;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1rem;
+    }
+    .info-card {
+        background: rgba(18, 18, 24, 0.9);
+        border-radius: 1.2rem;
+        padding: 1.5rem;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        transition: all 0.3s;
+        backdrop-filter: blur(5px);
+    }
+    .info-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(59, 130, 246, 0.5);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .info-card h3 {
+        color: #60a5fa;
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .info-card p, .info-card li {
+        color: #c8dce0;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+    .info-card ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    .info-card li {
+        padding: 0.3rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .info-card li i {
+        color: #3b82f6;
+        width: 20px;
+        font-size: 0.8rem;
+    }
+
+    .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    .skill-card {
+        background: rgba(26, 26, 36, 0.8);
+        padding: 0.7rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 500;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        color: #c8dce0;
+        backdrop-filter: blur(5px);
+    }
+    .skill-card i {
+        color: #60a5fa;
+        transition: transform 0.3s;
+    }
+    .skill-card:hover {
+        border-color: #60a5fa;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(59, 130, 246, 0.15);
+        background: rgba(35, 35, 45, 0.9);
+    }
+    .skill-card:hover i {
+        transform: scale(1.1);
+    }
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 2rem;
+        margin-top: 1rem;
+    }
+    .project-card {
+        background: rgba(18, 18, 24, 0.9);
+        border-radius: 1.5rem;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        backdrop-filter: blur(5px);
+    }
+    .project-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+        border-color: rgba(59, 130, 246, 0.5);
+    }
+    .project-img {
+        background: linear-gradient(135deg, #1a2535, #0f1a2a);
+        height: 170px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        color: #60a5fa;
+        transition: transform 0.3s;
+    }
+    .project-card:hover .project-img {
+        transform: scale(1.01);
+    }
+    .project-img i {
+        transition: transform 0.3s;
+    }
+    .project-card:hover .project-img i {
+        transform: scale(1.05);
+    }
+    .project-info {
+        padding: 1.5rem;
+    }
+    .project-info h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+        color: #e8edf2;
+        transition: color 0.3s;
+    }
+    .project-card:hover .project-info h3 {
+        color: #60a5fa;
+    }
+    .project-info p {
+        color: #b0c4c8;
+        line-height: 1.5;
+    }
+    .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 0.8rem 0;
+    }
+    .tag {
+        background: rgba(59, 130, 246, 0.15);
+        padding: 0.3rem 0.9rem;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #60a5fa;
+        transition: all 0.3s;
+    }
+    .tag:hover {
+        background: #3b82f6;
+        color: white;
+        transform: translateY(-1px);
+    }
+    .project-links {
+        display: flex;
+        gap: 1.2rem;
+        margin-top: 1rem;
+    }
+    .project-links a {
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: #b0c4c8;
+        transition: all 0.3s;
+        position: relative;
+    }
+    .project-links a:after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #60a5fa;
+        transition: width 0.3s;
+    }
+    .project-links a:hover {
+        color: #60a5fa;
+    }
+    .project-links a:hover:after {
+        width: 100%;
+    }
+    .project-links a i {
+        margin-right: 5px;
+        transition: transform 0.3s;
+    }
+    .project-links a:hover i {
+        transform: translateX(3px);
+    }
+
+    .about-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3rem;
+        align-items: flex-start;
+    }
+    .about-text {
+        flex: 2;
+    }
+    .about-text p {
+        margin-bottom: 1rem;
+        color: #c8dce0;
+        line-height: 1.7;
+    }
+    .contact-info {
+        flex: 1;
+        background: rgba(18, 18, 24, 0.9);
+        border-radius: 1.5rem;
+        padding: 1.8rem;
+        border: 1px solid rgba(59, 130, 246, 0.25);
+        transition: all 0.3s;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(5px);
+    }
+    .contact-info:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        border-color: rgba(59, 130, 246, 0.5);
+    }
+    .contact-info h3 {
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+        color: #e8edf2;
+    }
+    .contact-detail {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.2rem 0;
+        transition: all 0.3s;
+        padding: 0.5rem;
+        border-radius: 12px;
+    }
+    .contact-detail:hover {
+        background: rgba(59, 130, 246, 0.1);
+        transform: translateX(4px);
+    }
+    .contact-detail i {
+        width: 35px;
+        height: 35px;
+        background: rgba(59, 130, 246, 0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: #60a5fa;
+        transition: all 0.3s;
+    }
+    .contact-detail:hover i {
+        transform: scale(1.05);
+        background: #3b82f6;
+        color: white;
+    }
+    .contact-detail a, .contact-detail span {
+        text-decoration: none;
+        color: #c8dce0;
+        transition: color 0.3s;
+        word-break: break-all;
+    }
+    .contact-detail a:hover {
+        color: #60a5fa;
+    }
+
+    /* BOTÓN DE GITHUB MEJORADO */
+    .github-btn-modern {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        padding: 0.9rem 2rem;
+        border-radius: 60px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #ffffff;
+        transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border: 1px solid rgba(59, 130, 246, 0.5);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+        margin-top: 1.5rem;
+        width: 100%;
+        letter-spacing: 0.3px;
+        backdrop-filter: blur(4px);
+    }
+    .github-btn-modern::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.4), transparent);
+        transition: left 0.6s ease;
+    }
+    .github-btn-modern:hover::before {
+        left: 100%;
+    }
+    .github-btn-modern i {
+        font-size: 1.7rem;
+        transition: transform 0.3s ease, color 0.2s;
+        color: #ffffff;
+    }
+    .github-btn-modern span {
+        position: relative;
+        z-index: 2;
+    }
+    .github-btn-modern .btn-text-main {
+        font-weight: 700;
+    }
+    .github-btn-modern .btn-text-sub {
+        font-size: 0.75rem;
+        opacity: 0.8;
+        margin-left: 5px;
+        font-weight: 400;
+    }
+    .github-btn-modern:hover {
+        background: linear-gradient(135deg, #1e293b, #0f172a);
+        border-color: #60a5fa;
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 12px 28px rgba(59, 130, 246, 0.4);
+        gap: 16px;
+    }
+    .github-btn-modern:hover i {
+        transform: scale(1.1) rotate(3deg);
+        color: #60a5fa;
+    }
+    .github-stats {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+        font-size: 0.75rem;
+        color: #8aaec0;
+        justify-content: center;
+        background: rgba(0,0,0,0.3);
+        padding: 6px 12px;
+        border-radius: 60px;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .github-stats i {
+        font-size: 0.8rem;
+        color: #60a5fa;
+    }
+    @media (min-width: 768px) {
+        .github-btn-modern {
+            width: auto;
+            min-width: 220px;
+        }
+        .github-stats {
+            margin-left: 0;
+            margin-right: 0;
+        }
+    }
+
+    /* Estilos para imágenes de proyectos */
+    .project-custom-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .project-img {
+        overflow: hidden;
+    }
+
+    footer {
+        background: #0a0a0f;
+        text-align: center;
+        padding: 2rem;
+        color: #7a9aaa;
+        font-size: 0.85rem;
+        position: relative;
+        border-top: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 0 1.5rem;
+        }
+        .nav-container {
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .hero {
+            flex-direction: column-reverse;
+            text-align: center;
+        }
+        .hero-content h1 {
+            font-size: 2.2rem;
+        }
+        .btn-group {
+            justify-content: center;
+        }
+        h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        h2 {
+            display: block;
+            text-align: center;
+        }
+        .about-wrapper {
+            flex-direction: column;
+        }
+        .avatar-circle {
+            width: 220px;
+            height: 220px;
+        }
+        .avatar-initials {
+            font-size: 0;
+        }
+    }
+
+    ::selection {
+        background: rgba(59, 130, 246, 0.4);
+        color: #ffffff;
+    }
+</style>
+</head>
+<body>
+<nav>
+    <div class="nav-container">
+        <div class="logo">Alexis Díaz</div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#perfil">Perfil</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero / Inicio -->
+    <section id="inicio" class="section">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="hero-badge"><i class="fas fa-code"></i> Estudiante de Desarrollo de Software</span>
+                    <h1>René Alexis <span class="hero-highlight">Diaz Canizalez</span></h1>
+                    <p class="hero-desc">Apasionado por la tecnología y la programación. Busco oportunidades para aplicar y fortalecer mis conocimientos en el área de desarrollo de software.</p>
+                    <div class="btn-group">
+                        <a href="#proyectos" class="btn btn-primary">Ver proyectos <i class="fas fa-arrow-right"></i></a>
+                        <a href="#contacto" class="btn btn-outline"><i class="fas fa-download"></i> Contactar</a>
+                    </div>
+                </div>
+                <div class="hero-avatar">
+                    <div class="avatar-circle">
+                        <img src="ChatGPT Image 24 may 2026, 11_00_34.png"
+                             alt="Avatar Alexis Diaz" class="avatar-initials">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perfil Profesional y Datos Personales -->
+    <section id="perfil" class="section">
+        <div class="container">
+            <h2>Mi Perfil</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-user"></i> Datos Personales</h3>
+                    <ul>
+                        <li><i class="fas fa-user"></i> René Alexis Diaz Canizalez</li>
+                        <li><i class="fas fa-calendar-alt"></i> 5 de octubre de 2007</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 3 Calle Ote. N.º 13, Barrio Dolores, Izalco, Sonsonate</li>
+                        <li><i class="fas fa-phone"></i> 6301-9879 / 2483-3342</li>
+                        <li><i class="fas fa-envelope"></i> Alexis38@gmail.com</li>
+                        <li><i class="fas fa-id-card"></i> DUI: 07779710-7</li>
+                        <li><i class="fas fa-heart"></i> Soltero</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-briefcase"></i> Perfil Profesional</h3>
+                    <p>Estudiante de Bachillerato Técnico Vocacional en Desarrollo de Software con interés en la tecnología, programación y aprendizaje continuo. Persona responsable, honesta y comprometida, con facilidad para adaptarse a nuevos entornos de trabajo y equipos multidisciplinarios.</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Estudios Realizados</h3>
+                    <p><strong>🎓 Bachillerato Técnico Vocacional en Desarrollo de Software</strong><br>En curso (2024–2026)</p>
+                    <p><strong>📚 Educación Básica</strong><br>Colegio Adolfo Herrera Vega | 2011 – 2023</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-language"></i> Idiomas</h3>
+                    <ul>
+                        <li><i class="fas fa-comment"></i> Español — Nativo</li>
+                        <li><i class="fas fa-code"></i> Inglés técnico — Básico (lectura de documentación y código)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades y Cualidades -->
+    <section id="habilidades" class="section">
+        <div class="container">
+            <h2>Habilidades y Cualidades</h2>
+            <div class="skills-grid">
+                <div class="skill-card"><i class="fas fa-check-circle"></i> Responsable y dedicado</div>
+                <div class="skill-card"><i class="fas fa-handshake"></i> Honestidad y compromiso</div>
+                <div class="skill-card"><i class="fas fa-users"></i> Excelentes relaciones interpersonales</div>
+                <div class="skill-card"><i class="fas fa-sync-alt"></i> Adaptable al ambiente laboral</div>
+                <div class="skill-card"><i class="fas fa-graduation-cap"></i> Disposición para aprender y mejorar</div>
+                <div class="skill-card"><i class="fas fa-laptop-code"></i> Conocimientos básicos de computación</div>
+                <div class="skill-card"><i class="fab fa-java"></i> Java</div>
+                <div class="skill-card"><i class="fab fa-html5"></i> HTML5</div>
+                <div class="skill-card"><i class="fab fa-css3-alt"></i> CSS3</div>
+                <div class="skill-card"><i class="fab fa-php"></i> PHP</div>
+                <div class="skill-card"><i class="fas fa-database"></i> SQL / MySQL</div>
+                <div class="skill-card"><i class="fab fa-git-alt"></i> Git</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia Laboral -->
+    <section class="section">
+        <div class="container">
+            <h2>Experiencia Laboral</h2>
+            <div class="info-grid">
+                <div class="info-card"><h3><i class="fas fa-store"></i> Atención al Cliente</h3><p>Atención y apoyo en tienda (negocio familiar) | 2018-2020</p></div>
+                <div class="info-card"><h3><i class="fas fa-ticket-alt"></i> Control de Eventos</h3><p>Control y supervisión de ingreso de personas en eventos (negocio familiar) | 2026</p></div>
+                <div class="info-card"><h3><i class="fas fa-bread-slice"></i> Panadería</h3><p>Apoyo en labores de panadería (negocio familiar) | 2025–2026</p></div>
+                <div class="info-card"><h3><i class="fas fa-chart-line"></i> Ventas Digitales</h3><p>Ventas digitales | 2026</p></div>
+                <div class="info-card"><h3><i class="fas fa-ad"></i> Marketing Digital</h3><p>Promoción y propaganda de productos en redes sociales | 2024-2026</p></div>
+                <div class="info-card"><h3><i class="fas fa-video"></i> Edición de Video</h3><p>Edición básica de videos para contenido digital | 2025-2026</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Títulos y Cursos -->
+    <section class="section">
+        <div class="container">
+            <h2>Títulos y Cursos Obtenidos</h2>
+            <div class="skills-grid">
+                <div class="skill-card"><i class="fas fa-certificate"></i> Lógica de Programación</div>
+                <div class="skill-card"><i class="fab fa-css3"></i> Desarrollador Front-end (básico)</div>
+                <div class="skill-card"><i class="fas fa-server"></i> Desarrollador Back-end (básico)</div>
+                <div class="skill-card"><i class="fas fa-object-group"></i> Programador Orientado a Objetos</div>
+                <div class="skill-card"><i class="fab fa-php"></i> Programador PHP Orientado a Objetos</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos destacados con imágenes directas -->
+    <section id="proyectos" class="section">
+        <div class="container">
+            <h2>Mis Proyectos</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="SALARRUE.png" alt="Sistema de Gestión" class="project-custom-img">
+                    </div>
+                    <div class="project-info"><h3>Sistema de Gestión</h3><p>Sistema completo para manejo de inventario, proveedores y ventas. Desarrollado como proyecto académico.</p><div class="project-tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">Gestión</span></div><div class="project-links"><a href="#" onclick="alert('Proyecto en desarrollo. Próximamente disponible.'); return false;"><i class="fab fa-github"></i> Ver código</a></div></div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="image.png" alt="Sistema de Ventas" class="project-custom-img">
+                    </div>
+                    <div class="project-info"><h3>Sistema de Ventas</h3><p>Aplicación para gestión de productos, clientes y facturación. Interfaz intuitiva y rápida.</p><div class="project-tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span></div><div class="project-links"><a href="#" onclick="alert('Proyecto en desarrollo. Próximamente disponible.'); return false;"><i class="fab fa-github"></i> Repositorio</a></div></div>
+                </div>
+                <div class="project-card">
+                <div class="project-img">
+                        <img src="image copy.png" alt="Sistema de Ventas" class="project-custom-img">
+                    </div>
+                    <div class="project-info"><h3>Sistema de Ventas</h3></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto y sobre mí con botón de GitHub mejorado -->
+    <section id="contacto" class="section">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-text">
+                    <h2>Un poco de mí</h2>
+                    <p>Hola 👋. Soy René Alexis Diaz Canizalez, estudiante de Desarrollo de Software. Me gusta saber y aprender  sobre tecnologia y crear cosas que realmente sirvan a la gente.</p>
+                    <p>Disfruto aprender sobre la tecnologia,estoy siempre dispuesto a aprender cosas nuevas. Busco oportunidades para aplicar mis conocimientos y seguir creciendo en el mundo de la tecnología.</p>
+                    <p><i class="fas fa-map-marker-alt" style="color:#60a5fa;"></i> Izalco, Sonsonate, El Salvador<br> 
+                    <i class="fas fa-clock" style="color:#60a5fa;"></i> Disponible para prácticas y oportunidades laborales.</p>
+                </div>
+                <div class="contact-info">
+                    <h3><i class="fas fa-paper-plane"></i> ¿Hablamos?</h3>
+                    <div class="contact-detail"><i class="fas fa-phone-alt"></i><span>6301-9879 / 2483-3342</span></div>
+                    <div class="contact-detail"><i class="fas fa-envelope"></i><a href="mailto:Alexis38@gmail.com">Alexis38@gmail.com</a></div>
+                    <div class="contact-detail"><i class="fab fa-whatsapp"></i><a href="https://wa.me/50363019879" target="_blank" style="color:#60a5fa;">6301-9879</a></div>
+                    
+                    <!-- BOTÓN DE GITHUB MEJORADO CON EFECTOS PREMIUM -->
+                    <a href="https://github.com/Alexis-198" target="_blank" class="github-btn-modern">
+                        <i class="fab fa-github"></i>
+                        <span>
+                            <span class="btn-text-main">GitHub</span>
+                            <span class="btn-text-sub">/Alexis-198</span>
+                        </span>
+                    </a>
+                    <div class="github-stats">
+                        <i class="fas fa-code-branch"></i> <span>+8 repositorios</span>
+                        <i class="fas fa-star" style="margin-left: 12px;"></i> <span>En construcción</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 René Alexis Diaz Canizalez — Estudiante de Desarrollo de Software</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">Sistemas de gestión · Ventas · Desarrollo Web · Apps a medida</p>
+    </div>
+</footer>
+</body>
+</html>
